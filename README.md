@@ -5,4 +5,5 @@ Wij bouwen een website met de Buienradar-API die per uur op een simpele manier l
 
 De app is vooral bedoeld voor jongeren die snel willen checken of het gaat regenen onderweg op de fiets of tijdens een sporttraining, zodat ze niet eindeloos hoeven te zoeken of zelf wind- en regenberekeningen hoeven te maken. Ons doel is om de Buienradar-data op te halen en in een frisse, overzichtelijke webapplicatie te zetten.
 
-test-regel
+test-regel 
+test-regel-beter
