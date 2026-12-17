@@ -138,3 +138,15 @@ footer {
     font-size: 0.8rem;
     margin-top: 2rem;
 }
+
+.rain-headline {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.rain-subtext {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}

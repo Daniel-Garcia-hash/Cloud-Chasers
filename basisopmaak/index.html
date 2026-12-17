@@ -3,59 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud Chasers | Fiets & Sport Weercheck</title>
+    <title>Cloud Chasers | Hoe hard regent het?</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
         <h1>⚡ Cloud Chasers</h1>
-        <p>Snel checken voor je op de fiets stapt of gaat trainen.</p>
+        <p>In één oogopslag zien hoe nat je wordt onderweg.</p>
     </header>
 
     <main>
         <!-- Locatie selector -->
         <section class="controls">
-            <label for="station-select">Kies meetstation:</label>
+            <label for="station-select">Waar ben je nu (ongeveer)?</label>
             <select id="station-select">
+                <option value="6240">Schiphol / Amstelveen</option>
                 <option value="6260">De Bilt (Midden)</option>
-                <option value="6240">Schiphol (Noord-Holland)</option>
                 <option value="6344">Rotterdam (Zuid-Holland)</option>
                 <option value="6370">Eindhoven (Brabant)</option>
                 <option value="6280">Groningen (Noord)</option>
             </select>
         </section>
 
-        <!-- Huidige status kaart -->
-        <section id="current-weather" class="card">
-            <h2>Nu buiten</h2>
-            <div id="status-badge" class="badge">Laden...</div>
-            <div class="metrics">
-                <div class="metric">
-                    <span class="label">Wind</span>
-                    <span id="wind-speed" class="value">-- km/u</span>
-                </div>
-                <div class="metric">
-                    <span class="label">Waarvandaan</span>
-                    <span id="wind-dir" class="value">--</span>
-                </div>
-                <div class="metric">
-                    <span class="label">Temp</span>
-                    <span id="temp" class="value">-- °C</span>
-                </div>
-            </div>
+        <!-- Simpele regen-check kaart -->
+        <section id="current-weather" class="card hero-rain">
+            <h2>Bij jou in de buurt</h2>
+            <div id="rain-feeling" class="rain-headline">Even checken...</div>
+            <p id="rain-advice" class="rain-subtext">Data van Buienradar wordt opgehaald.</p>
         </section>
 
-        <!-- Per uur regenverwachting -->
+        <!-- Komende periode in gewone taal -->
         <section class="card">
-            <h2>Komende uren (Regenkans & Neerslag)</h2>
+            <h2>Wat komt eraan?</h2>
             <div id="hourly-list" class="hourly-container">
-                <p>Gegevens ophalen bij Buienradar...</p>
+                <p>Verwachting ophalen...</p>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Team Cloud Chasers • Data via Buienradar.nl</p>
+        <p>Team Cloud Chasers • Gebaseerd op Buienradar-data</p>
     </footer>
 
     <script src="js/app.js"></script>
