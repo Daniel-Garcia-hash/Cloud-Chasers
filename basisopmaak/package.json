@@ -1,0 +1,7 @@
+{
+  "name": "cloud-chasers",
+  "private": true,
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "jsfive": "0.4.2" }
+}

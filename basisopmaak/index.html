@@ -1,50 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud Chasers | Hoe hard regent het?</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#98d4ff">
+  <title>Cloud Chasers | Het weer in gewone taal</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
-    <header>
-        <h1>⚡ Cloud Chasers</h1>
-        <p>In één oogopslag zien hoe nat je wordt onderweg.</p>
-    </header>
+  <div class="landscape" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./index.html"><img src="assets/logo.svg" alt="" width="50" height="44">Cloud Chasers</a>
+    <form role="search" autocomplete="off">
+      <button type="submit" aria-label="Zoeken"><svg><use href="#search"/></svg></button>
+      <input id="query" type="search" role="combobox" aria-controls="results" aria-expanded="false"
+             aria-autocomplete="list" aria-label="Zoek een plaats of postcode" placeholder="Zoek plaats of postcode" maxlength="70">
+      <button type="button" id="locate" title="Gebruik mijn locatie" aria-label="Gebruik mijn locatie">
+        <svg><use href="#target"/></svg>
+      </button>
+      <div class="menu" id="results" role="listbox" aria-label="Plaatsen" hidden></div>
+    </form>
+    <div class="favorites">
+      <button id="favorites" aria-expanded="false" aria-controls="saved">
+        <svg><use href="#heart"/></svg><span>Favorieten</span><svg class="down"><use href="#arrow"/></svg>
+      </button>
+      <div class="menu" id="saved" hidden></div>
+    </div>
+  </header>
 
-    <main>
-        <!-- Locatie selector -->
-        <section class="controls">
-            <label for="station-select">Waar ben je nu (ongeveer)?</label>
-            <select id="station-select">
-                <option value="6240">Schiphol / Amstelveen</option>
-                <option value="6260">De Bilt (Midden)</option>
-                <option value="6344">Rotterdam (Zuid-Holland)</option>
-                <option value="6370">Eindhoven (Brabant)</option>
-                <option value="6280">Groningen (Noord)</option>
-            </select>
-        </section>
+  <main>
+    <section class="now" aria-labelledby="city" aria-live="polite">
+      <div class="location">
+        <svg><use href="#pin"/></svg><h1 id="city">Amsterdam</h1>
+        <button id="save" aria-pressed="false" aria-label="Bewaar als favoriet"><svg><use href="#heart"/></svg></button>
+      </div>
+      <div id="conditions" hidden>
+        <div class="reading">
+          <svg class="weather-icon" aria-hidden="true"><use id="symbol" href="#cloudy"/></svg>
+          <strong id="degrees"></strong>
+        </div>
+        <h2 id="summary"></h2>
+        <p id="feels"></p>
+      </div>
+      <p class="message" id="status">We halen het weer op…</p>
+      <button id="retry" hidden>Opnieuw proberen</button>
+    </section>
 
-        <!-- Simpele regen-check kaart -->
-        <section id="current-weather" class="card hero-rain">
-            <h2>Bij jou in de buurt</h2>
-            <div id="rain-feeling" class="rain-headline">Even checken...</div>
-            <p id="rain-advice" class="rain-subtext">Data van Buienradar wordt opgehaald.</p>
-        </section>
+    <div class="dashboard" hidden>
+      <section class="advice" aria-label="Wat betekent dit voor jou?">
+        <article>
+          <div class="picture violet">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <g transform="rotate(18 32 32)">
+                <path d="M32 6v44c0 11-13 9-13 2" stroke="#413588" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M5 34C5 1 59 1 59 34Q50 27 41 34Q32 27 23 34Q14 27 5 34" fill="#7956e6"/>
+                <path d="M5 34Q6 10 32 9Q22 14 23 34Q14 27 5 34" fill="#9370fd"/>
+                <path d="M23 34Q22 14 32 9Q42 14 41 34Q32 27 23 34" fill="#b9a2ff"/>
+                <path d="M12 23Q15 16 22 15" stroke="#d7ccff" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          </div>
+          <div><h2 id="rain"></h2><p id="rain-tip"></p></div>
+        </article>
+        <article>
+          <div class="picture mint">
+            <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="5.5">
+              <path d="M10 23H32a7 7 0 1 0-7-8" stroke="#2fc5aa"/>
+              <path d="M6 34h42a9 9 0 1 0-8-12" stroke="#119b91"/>
+              <path d="M16 45h17a6 6 0 1 1-6 7" stroke="#42cbb6"/>
+            </svg>
+          </div>
+          <div><h2 id="wind"></h2><p id="wind-tip"></p></div>
+        </article>
+        <article>
+          <div class="picture peach">
+            <svg viewBox="0 0 64 64" aria-hidden="true" fill="#ff9b37">
+              <path d="M23 15C18 1 46 1 41 15L53 22L60 48L51 51L45 33V57H19V33L13 51L4 48L11 22Z"/>
+              <path d="M24 13Q32 2 40 13L32 20Z" fill="#b95327"/>
+              <path d="M19 22L32 19L45 22V54H19Z" fill="#ffb746"/>
+              <path d="M32 20V56M24 14L32 20L40 14M6 48L13 50M51 50L58 48M20 56H44" stroke="#db6723" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M21 39L26 36M43 39L38 36" stroke="#fff1ba" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div><h2 id="clothes"></h2><p id="clothes-tip"></p></div>
+        </article>
+      </section>
+      <section class="forecast" aria-labelledby="forecast-title">
+        <div class="forecast-top">
+          <h2 id="forecast-title"><svg><use href="#clock"/></svg>De komende uren</h2>
+          <div class="arrows">
+            <button id="prev" aria-label="Eerdere uren"><svg><use href="#arrow"/></svg></button>
+            <button id="next" aria-label="Latere uren"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div id="hours" tabindex="0" role="region" aria-label="Weer per uur"></div>
+      </section>
+      <div id="no-forecast" hidden>
+        <p>De uurverwachting is tijdelijk niet beschikbaar.</p>
+        <button id="refresh-forecast">Opnieuw proberen</button>
+      </div>
+      <footer>
+        <span id="source"></span>
+        <span>Verwachting van <a href="https://open-meteo.com/en/docs/knmi-api">KNMI via Open-Meteo</a> · <a href="https://www.pdok.nl/">PDOK</a></span>
+      </footer>
+    </div>
+  </main>
+  <template id="hour">
+    <article>
+      <time></time>
+      <svg class="weather-icon" role="img"><use/></svg>
+      <strong></strong>
+      <span class="chance"><svg><use href="#drop"/></svg><span></span></span>
+      <small></small>
+    </article>
+  </template>
 
-        <!-- Komende periode in gewone taal -->
-        <section class="card">
-            <h2>Wat komt eraan?</h2>
-            <div id="hourly-list" class="hourly-container">
-                <p>Verwachting ophalen...</p>
-            </div>
-        </section>
-    </main>
+  <!-- Shared line icons and layered weather illustrations -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle fill="currentColor" cx="12" cy="12" r="2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C22 14 15 18 12 21Z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="drop" viewBox="0 0 16 20"><path d="M8 1C6 5 1 10 1 13a7 7 0 0 0 14 0C15 10 10 5 8 1" fill="currentColor" stroke="none"/></symbol>
 
-    <footer>
-        <p>Team Cloud Chasers • Gebaseerd op Buienradar-data</p>
-    </footer>
-
-    <script src="js/app.js"></script>
+      <linearGradient id="white" x2="0.2" y2="1">
+        <stop stop-color="#fff"/><stop offset=".48" stop-color="#fbfdff"/><stop offset="1" stop-color="#afcae8"/>
+      </linearGradient>
+      <linearGradient id="gray" x2="0.2" y2="1">
+        <stop stop-color="#dceaf8"/><stop offset="1" stop-color="#7699c7"/>
+      </linearGradient>
+      <linearGradient id="yellow" x2=".3" y2="1">
+        <stop stop-color="#ffe962"/><stop offset="1" stop-color="#ff9a17"/>
+      </linearGradient>
+      <path id="puff" d="M25 81a21 21 0 0 1-3-42 28 28 0 0 1 54-3 23 23 0 0 1 2 45Z"/>
+      <g id="sun">
+        <path stroke="#ffb629" stroke-width="6" stroke-linecap="round" d="M50 7v9m0 68v9M7 50h9m68 0h9M19 19l7 7m48 48 7 7M19 81l7-7m48-48 7-7"/>
+        <circle cx="50" cy="50" r="27" fill="url(#yellow)"/>
+      </g>
+      <path id="moon" d="M62 9A41 41 0 1 0 92 65 39 39 0 0 1 62 9" fill="url(#yellow)"/>
+      <symbol id="clear" viewBox="0 0 100 100"><use href="#sun"/></symbol>
+      <symbol id="night" viewBox="0 0 100 100"><use href="#moon"/></symbol>
+      <symbol id="partly" viewBox="0 0 100 100">
+        <use href="#sun" transform="translate(22 -4) scale(.8)"/>
+        <use href="#puff" transform="translate(0 21) scale(.82)" fill="url(#white)"/>
+      </symbol>
+      <symbol id="partly-night" viewBox="0 0 100 100">
+        <use href="#moon" transform="translate(27 4) scale(.73)"/>
+        <use href="#puff" transform="translate(0 21) scale(.82)" fill="url(#white)"/>
+      </symbol>
+      <symbol id="cloudy" viewBox="0 0 100 100">
+        <use href="#puff" transform="translate(26 0) scale(.72)" fill="url(#gray)"/>
+        <use href="#puff" transform="translate(0 12) scale(.87)" fill="url(#white)"/>
+      </symbol>
+      <g id="raincloud">
+        <use href="#puff" transform="translate(7 -4) scale(.86)" fill="url(#gray)"/>
+        <use href="#puff" transform="translate(5 8) scale(.73)" fill="url(#white)"/>
+      </g>
+      <symbol id="wet" viewBox="0 0 100 100">
+        <use href="#raincloud"/><path d="M31 76l-5 10m25-10-8 16m28-16-5 10" stroke="#388be9" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="storm" viewBox="0 0 100 100">
+        <use href="#raincloud"/><path d="M48 51 31 79h14l-3 20 25-32H53l8-16Z" fill="#ffb41b"/>
+      </symbol>
+      <symbol id="snow" viewBox="0 0 100 100">
+        <use href="#raincloud"/><g fill="#529adc"><circle cx="29" cy="80" r="6"/><circle cx="50" cy="89" r="6"/><circle cx="71" cy="80" r="6"/></g>
+      </symbol>
+      <symbol id="fog" viewBox="0 0 100 100">
+        <use href="#raincloud"/><path d="M24 64h66M12 77h69M27 90h62" stroke="#88a8cd" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
 </body>
 </html>
